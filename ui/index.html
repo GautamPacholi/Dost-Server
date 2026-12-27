@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'">
+<title>Dost Server</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="play">
+    <div class="top">
+      <h1>Dost Server</h1>
+      <div id="langs" role="group"><button data-lang="en">English</button><button data-lang="hinglish">Hinglish</button></div>
+    </div>
+    <div class="status"><span id="dot"></span><strong id="state" role="status"></strong></div>
+    <button id="power" class="power"></button>
+    <div id="work" hidden>
+      <p id="step"></p>
+      <progress id="bar" max="100"></progress>
+    </div>
+    <p id="notice" class="notice" hidden></p>
+    <p id="problem" class="problem" role="alert" hidden></p>
+
+    <h2 data-t="invite"></h2>
+    <div class="address">
+      <div><span class="label" data-t="sameWifi"></span><code id="lan">-</code></div>
+      <button id="copyLan" data-t="copy"></button>
+    </div>
+    <div class="address">
+      <div><label class="label" for="invite" data-t="farFriends"></label>
+      <input id="invite" data-t-hint="pasteAddress" spellcheck="false" autocomplete="off"></div>
+      <button id="copyInvite" data-t="copy"></button>
+    </div>
+    <details>
+      <summary data-t="howPlayit"></summary>
+      <ol>
+        <li><span data-t="playit1"></span> <button class="link" id="playit" data-t="getPlayit"></button></li>
+        <li data-t="playit2"></li>
+        <li id="portHint" data-t="playit3"></li>
+        <li data-t="playit4"></li>
+      </ol>
+      <p data-t="playitKeep"></p>
+    </details>
+
+    <h2><span data-t="playing"></span> <span id="count"></span></h2>
+    <ul id="players"></ul>
+  </section>
+
+  <section class="settings">
+    <div class="heading">
+      <h2 data-t="settings"></h2>
+      <button id="editConfig" class="icon" data-t-label="editConfig"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"/><path d="M14.5 6l3.5 3.5"/></svg></button>
+    </div>
+    <p id="locked" class="note" hidden data-t="locked"></p>
+    <form id="form">
+      <fieldset id="fields">
+        <label class="wide"><span data-t="type"></span><select name="type"><option value="vanilla" data-t="vanilla"></option><option value="paper" data-t="paper"></option><option value="purpur" data-t="purpur"></option></select></label>
+        <label><span data-t="version"></span><select name="version"><option value="" data-t="latest"></option></select></label>
+        <label><span data-t="world"></span><input name="world" maxlength="32" spellcheck="false"></label>
+        <label><span data-t="gamemode"></span><select name="gamemode"><option value="survival" data-t="survival"></option><option value="creative" data-t="creative"></option><option value="adventure" data-t="adventure"></option></select></label>
+        <label><span data-t="difficulty"></span><select name="difficulty"><option value="peaceful" data-t="peaceful"></option><option value="easy" data-t="easy"></option><option value="normal" data-t="normal"></option><option value="hard" data-t="hard"></option></select></label>
+        <label><span data-t="maxPlayers"></span><input name="maxPlayers" type="number" min="1" max="50"></label>
+        <label><span data-t="port"></span><input name="port" type="number" min="1024" max="65535"></label>
+        <label class="wide">RAM: <output id="ramOut"></output><input name="ram" type="range" min="1"></label>
+        <h3 class="wide" data-t="permissions"></h3>
+        <label class="wide"><span data-t="operators"></span><input name="operators" data-t-hint="operatorsHint" autocomplete="off" spellcheck="false"></label>
+        <label class="wide" id="opBox"><span data-t="opPower"></span><select name="opPower"><option value="2" data-t="opPower2"></option><option value="3" data-t="opPower3"></option><option value="4" data-t="opPower4"></option></select></label>
+        <label class="wide check"><input name="pvp" type="checkbox"> <span data-t="pvp"></span></label>
+        <label class="wide check"><input name="keepItems" type="checkbox"> <span data-t="keepItems"></span></label>
+        <label class="wide check"><input name="friendsOnly" type="checkbox"> <span data-t="friendsOnly"></span></label>
+        <label class="wide" id="friendsBox"><span data-t="friendNames"></span><textarea name="friends" rows="3" data-t-hint="onePerLine" spellcheck="false"></textarea></label>
+      </fieldset>
+    </form>
+    <details>
+      <summary data-t="ownFile"></summary>
+      <ol><li data-t="ownFile1"></li><li data-t="ownFile2"></li><li data-t="ownFile3"></li></ol>
+      <p data-t="ownFileNote"></p>
+      <div class="row"><button data-t="openFiles" id="openFiles"></button><button class="link" data-t="officialFile" id="officialFile"></button></div>
+    </details>
+    <div id="pluginBox" hidden>
+      <h2 data-t="plugins"></h2>
+      <p data-t="pluginNote"></p>
+      <div class="box">
+        <h3 data-t="installed"></h3>
+        <ul id="installed" class="plugins"></ul>
+      </div>
+      <div class="box">
+      <h3 id="foundTitle"></h3>
+      <form id="pluginForm" class="address"><input id="pluginQuery" type="search" data-t-hint="pluginHint" autocomplete="off" spellcheck="false"><button id="pluginSearch" data-t="search"></button></form>
+      <p id="pluginMsg" class="note" role="status"></p>
+      <ul id="found" class="plugins"></ul>
+      </div>
+      <p class="note" data-t="pluginTrust"></p>
+      <button class="link" id="openPlugins" data-t="openPlugins"></button>
+    </div>
+    <h2 data-t="backup"></h2>
+    <div class="row"><button id="backup" data-t="backupNow"></button><button class="link" id="folder" data-t="openBackups"></button></div>
+    <p id="backupMsg" class="note" role="status"></p>
+    <details><summary data-t="details"></summary><pre id="log"></pre></details>
+  </section>
+</main>
+<footer><span data-t="footer"></span> Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</footer>
+
+<dialog id="eula">
+  <h2 data-t="eulaTitle"></h2>
+  <p data-t="eulaWhy"></p>
+  <p><button class="link" id="readEula" data-t="eulaRead"></button></p>
+  <p id="eulaDownload"></p>
+  <label class="check"><input type="checkbox" id="agree"> <span data-t="eulaAgree"></span></label>
+  <div class="row end"><button id="eulaNo" data-t="eulaNo"></button><button id="eulaYes" class="primary" disabled data-t="eulaYes"></button></div>
+</dialog>
+<dialog id="config" class="wide-dialog">
+  <h2>server.properties</h2>
+  <p data-t="configNote"></p>
+  <textarea id="configText" spellcheck="false" autocomplete="off" aria-label="server.properties"></textarea>
+  <p class="note"><span id="configFirst" data-t="configFirst"></span></p>
+  <p id="accountOff" class="note" data-t="accountOff" hidden></p>
+  <p id="configError" class="problem" role="alert" hidden></p>
+  <div class="row end"><button id="configNo" data-t="cancel"></button><button id="configYes" class="primary" data-t="save"></button></div>
+</dialog>
+<script src="strings.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

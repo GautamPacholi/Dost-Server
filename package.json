@@ -1,0 +1,41 @@
+{
+  "name": "dost-server",
+  "productName": "Dost Server",
+  "version": "0.1.7",
+  "description": "One-click Minecraft Java server for you and your friends. Not an official Minecraft product.",
+  "author": "Gautam in Progress",
+  "license": "MIT",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "mac": "electron-builder --mac dir",
+    "win": "electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "com.gautaminprogress.dostserver",
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**",
+      "ui/**"
+    ],
+    "mac": {
+      "category": "public.app-category.games",
+      "identity": "-"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "include": "build/installer.nsh",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
